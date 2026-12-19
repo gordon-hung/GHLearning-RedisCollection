@@ -26,7 +26,7 @@ public class RedisStringController : ControllerBase
 
 		if (!string.IsNullOrEmpty(value))
 		{
-			user = JsonSerializer.Deserialize<UserModel?>(value!);
+			user = JsonSerializer.Deserialize<UserModel?>((string)value!);
 		}
 
 		return user is null
@@ -96,7 +96,7 @@ public class RedisStringController : ControllerBase
 			cancellationToken: HttpContext.RequestAborted)
 			.ConfigureAwait(false);
 
-		var user = JsonSerializer.Deserialize<UserModel?>(value!);
+		var user = JsonSerializer.Deserialize<UserModel?>((string)value!);
 
 		ArgumentNullException.ThrowIfNull(user, nameof(user));
 
