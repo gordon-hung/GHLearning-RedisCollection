@@ -1,29 +1,73 @@
-# GHLearning-RedisCollection
-Gordon Hung Learning Redis Collection
+# ghlearning-rediscollection
 
-Redis is an open-source, high-performance key-value database, commonly used as a caching system or message broker. The name Redis stands for REmote DIctionary Server, which reflects its function as a remote dictionary service. It supports a variety of data structures, including strings, hashes, lists, sets, and sorted sets, making it highly versatile for handling different types of data.
+**English** | [繁體中文](README.zh-TW.md)
 
-## Here are some of Redis' key features
+A set of small libraries that wrap the five core **Redis** data structures with StackExchange.Redis, and a Web API (`RedisSample`) that stores the same user model in each of them so you can compare.
 
-- High Performance: Redis is incredibly fast because it operates entirely in-memory. Most operations are performed in microseconds, which makes it ideal for use cases that require fast data access, such as caching.
+## Projects
 
-- Support for Multiple Data Structures: In addition to simple key-value pairs, Redis supports complex data structures like lists, sets, sorted sets, and hashes. This makes it more powerful and flexible for solving various types of problems.
+All projects live under the `GHLearning.RedisCollection` namespace.
 
-- Persistence Options: Although Redis is an in-memory database, it provides options for persistence (such as RDB snapshots and AOF logs), ensuring that data is not lost in case of a server restart.
+| Project | Wraps | DI extension |
+|---|---|---|
+| `GHLearning.RedisCollection.RedisString` | Strings (`StringSetAsync`, ...) | `AddRedisString` |
+| `GHLearning.RedisCollection.RedisHash` | Hashes (`HashSetAsync`, `HashGetAllAsync`, ...) | `AddRedisHash` |
+| `GHLearning.RedisCollection.RedisList` | Lists (`ListRightPushAsync`, ...) | `AddRedisList` |
+| `GHLearning.RedisCollection.RedisSet` | Sets (`SetAddAsync`, ...) | `AddRedisSet` |
+| `GHLearning.RedisCollection.RedisSortedSet` | Sorted sets (`SortedSetAddAsync`, ...) | `AddRedisSortedSet` |
+| `GHLearning.RedisCollection.RedisSample` | Web API using all five, with `IRedisClientFactory` | - |
 
-- Atomic Operations: Redis supports atomic operations, ensuring data consistency even under high concurrency conditions.
+Each extension takes a resolver for `IDatabase`, for example:
 
-- Distributed Architecture Support: Redis can easily be set up in a cluster or partitioned for scalability. It also supports distributed locks and transactions, making it suitable for large-scale distributed systems.
+```csharp
+builder.Services.AddSingleton<IRedisClientFactory, RedisClientFactory>()
+    .AddRedisString(redisDatabaseResolver: sp => sp.GetRequiredService<IRedisClientFactory>().GetDatabase());
+```
 
-- Easy to Scale and Maintain: Redis is straightforward to configure and has client libraries for many programming languages like Java, Python, and C#, making it easy to integrate into various applications.
+## Endpoints
 
-Redis is widely used not only as a cache but also for message queues, counters, scheduling tasks, real-time leaderboards, and more. Its broad range of use cases and features makes it an invaluable tool for many types of applications.
+Routes are lowercase (`LowercaseUrls = true`). Each controller has the same four operations on a user identified by `account`:
 
-If you want to dive deeper, Redis also supports advanced features like pub/sub messaging, Lua scripting, and transactions.
+| Method | Path |
+|---|---|
+| `POST` | `/api/redis-{type}` |
+| `GET` | `/api/redis-{type}/{account}` |
+| `PATCH` | `/api/redis-{type}/{account}` |
+| `DELETE` | `/api/redis-{type}/{account}` |
 
-## Summary of Use Cases
-- Strings: Simple data like counters, session IDs.
-- Hashes: Representing objects with multiple fields (e.g., user profiles).
-- Lists: Queues, task lists, or event histories.
-- Sets: Storing unique items, preventing duplicates.
-- Sorted Sets: Ranking, leaderboards, or time-based data with scores.
+`{type}` is `string`, `hash`, `list`, `set` or `sortedset`.
+
+## About Redis
+
+Redis (REmote DIctionary Server) is an open-source, high-performance key-value database, commonly used as a cache or message broker. It supports strings, hashes, lists, sets and sorted sets, which makes it versatile for many kinds of data.
+
+- **High performance** - it runs entirely in memory; most operations take microseconds.
+- **Multiple data structures** - beyond key-value pairs: lists, sets, sorted sets and hashes.
+- **Persistence options** - RDB snapshots and AOF logs keep data across restarts.
+- **Atomic operations** - consistent data under high concurrency.
+- **Distributed architecture** - clustering and partitioning for scale; distributed locks and transactions.
+- **Easy to integrate** - client libraries for many languages, including C#.
+
+Redis is used for caching, message queues, counters, scheduled tasks, real-time leaderboards and more, and also offers pub/sub, Lua scripting and transactions.
+
+### Use cases by data structure
+
+- **Strings** - simple values such as counters and session IDs.
+- **Hashes** - objects with multiple fields (for example user profiles).
+- **Lists** - queues, task lists or event histories.
+- **Sets** - unique items, preventing duplicates.
+- **Sorted sets** - rankings, leaderboards or time-based data with scores.
+
+## Getting started
+
+Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and Redis on `127.0.0.1:6379` (`ConnectionStrings:Redis` in `appsettings.Development.json`).
+
+```bash
+docker run -d --name redis -p 6379:6379 redis
+dotnet build
+dotnet run --project src/GHLearning.RedisCollection.RedisSample
+```
+
+## For AI agents
+
+See [AGENTS.md](AGENTS.md) for repository conventions and commands.
