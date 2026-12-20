@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCore.HealthChecks.Redis" Version="9.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
+    <PackageReference Include="StackExchange.Redis" Version="3.6.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.ReDoc" Version="11.0.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GHLearning.RedisCollection.RedisHash\GHLearning.RedisCollection.RedisHash.csproj" />
+    <ProjectReference Include="..\GHLearning.RedisCollection.RedisList\GHLearning.RedisCollection.RedisList.csproj" />
+    <ProjectReference Include="..\GHLearning.RedisCollection.RedisSet\GHLearning.RedisCollection.RedisSet.csproj" />
+    <ProjectReference Include="..\GHLearning.RedisCollection.RedisSortedSet\GHLearning.RedisCollection.RedisSortedSet.csproj" />
+    <ProjectReference Include="..\GHLearning.RedisCollection.RedisString\GHLearning.RedisCollection.RedisString.csproj" />
+  </ItemGroup>
+
+</Project>
