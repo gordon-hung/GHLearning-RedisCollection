@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GHLearning.RedisCollection.RedisSample.Controllers;
 
-[Route("api/ Redis-List")]
+[Route("api/Redis-List")]
 [ApiController]
 public class RedisListController : ControllerBase
 {
