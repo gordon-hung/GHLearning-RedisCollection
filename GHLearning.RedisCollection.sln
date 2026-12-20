@@ -5,17 +5,17 @@ VisualStudioVersion = 17.13.35818.85
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisSample", "src\GHLearning.RedisSample\GHLearning.RedisSample.csproj", "{AD893A21-BACC-CF58-FF93-5B748D8784F9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisCollection.RedisSample", "src\GHLearning.RedisCollection.RedisSample\GHLearning.RedisCollection.RedisSample.csproj", "{AD893A21-BACC-CF58-FF93-5B748D8784F9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisString", "src\GHLearning.RedisString\GHLearning.RedisString.csproj", "{3634F50F-2996-97A6-4934-9BF010A13AC7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisCollection.RedisString", "src\GHLearning.RedisCollection.RedisString\GHLearning.RedisCollection.RedisString.csproj", "{3634F50F-2996-97A6-4934-9BF010A13AC7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisHash", "src\GHLearning.RedisHash\GHLearning.RedisHash.csproj", "{ED27B0E3-0ACA-4230-6B23-612F1DF305F6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisCollection.RedisHash", "src\GHLearning.RedisCollection.RedisHash\GHLearning.RedisCollection.RedisHash.csproj", "{ED27B0E3-0ACA-4230-6B23-612F1DF305F6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisList", "src\GHLearning.RedisList\GHLearning.RedisList.csproj", "{7FE76320-33A0-F1C0-EA9F-EF0DFAFC0F48}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisCollection.RedisList", "src\GHLearning.RedisCollection.RedisList\GHLearning.RedisCollection.RedisList.csproj", "{7FE76320-33A0-F1C0-EA9F-EF0DFAFC0F48}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisSet", "src\GHLearning.RedisSet\GHLearning.RedisSet.csproj", "{CB586C0F-ED41-3D63-6738-C4576EE948A9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisCollection.RedisSet", "src\GHLearning.RedisCollection.RedisSet\GHLearning.RedisCollection.RedisSet.csproj", "{CB586C0F-ED41-3D63-6738-C4576EE948A9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisSortedSet", "src\GHLearning.RedisSortedSet\GHLearning.RedisSortedSet.csproj", "{16D214A1-7D9F-A8A2-349D-83523963FCAA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GHLearning.RedisCollection.RedisSortedSet", "src\GHLearning.RedisCollection.RedisSortedSet\GHLearning.RedisCollection.RedisSortedSet.csproj", "{16D214A1-7D9F-A8A2-349D-83523963FCAA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
