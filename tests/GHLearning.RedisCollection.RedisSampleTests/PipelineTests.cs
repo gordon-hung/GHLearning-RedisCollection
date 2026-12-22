@@ -1,0 +1,22 @@
+using System.Net;
+
+namespace GHLearning.RedisCollection.RedisSampleTests;
+
+public sealed class PipelineTests
+{
+	[Theory]
+	[InlineData("Development", "/live", HttpStatusCode.OK)]
+	[InlineData("Development", "/healthz", HttpStatusCode.ServiceUnavailable)] // Redis is not reachable in tests.
+	[InlineData("Development", "/api/info", HttpStatusCode.OK)]
+	[InlineData("Development", "/openapi/v1.json", HttpStatusCode.OK)]
+	[InlineData("Production", "/openapi/v1.json", HttpStatusCode.NotFound)]
+	public async Task Endpoint_Responds(string environment, string path, HttpStatusCode expected)
+	{
+		using var factory = new IsolatedAppFactory(environment);
+		using var client = factory.CreateClient();
+
+		using var response = await client.GetAsync(path);
+
+		Assert.Equal(expected, response.StatusCode);
+	}
+}

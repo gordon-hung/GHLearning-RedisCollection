@@ -1,5 +1,7 @@
 # ghlearning-rediscollection
 
+[![.NET](https://github.com/gordon-hung/ghlearning-rediscollection/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-rediscollection/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-rediscollection/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-rediscollection)
+
 **English** | [繁體中文](README.zh-TW.md)
 
 A set of small libraries that wrap the five core **Redis** data structures with StackExchange.Redis, and a Web API (`RedisSample`) that stores the same user model in each of them so you can compare.
@@ -65,8 +67,11 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and Redis on
 ```bash
 docker run -d --name redis -p 6379:6379 redis
 dotnet build
+dotnet test
 dotnet run --project src/GHLearning.RedisCollection.RedisSample
 ```
+
+No Redis server is needed for the tests: `IDatabase` is replaced with an in-memory substitute.
 
 ## For AI agents
 

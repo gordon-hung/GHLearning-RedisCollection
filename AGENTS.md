@@ -26,21 +26,24 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/GHLearning.RedisCollection.RedisSet/GHLearning.RedisCollection.RedisSet.csproj` (library/app)
   - `src/GHLearning.RedisCollection.RedisSortedSet/GHLearning.RedisCollection.RedisSortedSet.csproj` (library/app)
   - `src/GHLearning.RedisCollection.RedisString/GHLearning.RedisCollection.RedisString.csproj` (library/app)
+  - `tests/GHLearning.RedisCollection.RedisSampleTests/GHLearning.RedisCollection.RedisSampleTests.csproj` (tests)
 
 ## Build and test
 
 ```bash
 dotnet restore
 dotnet build
+dotnet test
 ```
 
-This repository has no test projects. At minimum, make sure `dotnet build` succeeds without new warnings.
+Tests must stay isolated: never connect to a real Redis server or any other external service. Replace clients with substitutes or in-memory implementations, and start the app through `IsolatedAppFactory`. Keep line coverage at 80% or above, and make sure `dotnet build` succeeds without new warnings.
 
-CI runs on GitHub Actions: `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
+CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
 
 ## Conventions
 
 - Follow the existing code style and `.editorconfig` (when present). Match the surrounding code before introducing new patterns.
 - Async methods end with `Async`; interfaces start with `I`; prefer constructor injection.
+- Tests use xUnit + NSubstitute. Do not introduce other test or mocking frameworks (NUnit, MSTest, Moq, FakeItEasy). Add or update tests together with behaviour changes.
 - Values in `appsettings*.json` are local development samples. Never commit real secrets, tokens or connection strings.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`, `ci:`).

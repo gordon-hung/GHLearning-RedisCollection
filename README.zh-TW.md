@@ -1,5 +1,7 @@
 # ghlearning-rediscollection
 
+[![.NET](https://github.com/gordon-hung/ghlearning-rediscollection/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-rediscollection/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-rediscollection/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-rediscollection)
+
 [English](README.md) | **繁體中文**
 
 一組以 StackExchange.Redis 包裝 **Redis** 五種核心資料結構的小型函式庫，以及一個 Web API（`RedisSample`），把同一個使用者模型分別存進每種結構，方便比較。
@@ -65,8 +67,11 @@ Redis 除了快取，也常用於訊息佇列、計數器、排程工作、即�
 ```bash
 docker run -d --name redis -p 6379:6379 redis
 dotnet build
+dotnet test
 dotnet run --project src/GHLearning.RedisCollection.RedisSample
 ```
+
+執行測試不需要 Redis 伺服器：`IDatabase` 換成記憶體內的替身。
 
 ## 給 AI agent
 
