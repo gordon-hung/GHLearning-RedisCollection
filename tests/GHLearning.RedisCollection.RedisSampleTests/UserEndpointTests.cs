@@ -99,6 +99,31 @@ public sealed class UserEndpointTests : IDisposable
 		Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
 	}
 
+	[Theory]
+	[MemberData(nameof(RedisTypes))]
+	public async Task Unknown_User_Does_Not_Return_Someone_Else(string type)
+	{
+		await AddAsync(type, "gordon", "Gordon");
+
+		using var response = await _client.GetAsync($"/api/{type}/nobody");
+
+		Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+	}
+
+	[Theory]
+	[MemberData(nameof(RedisTypes))]
+	public async Task Update_Of_Unknown_User_Does_Not_Change_Anyone(string type)
+	{
+		await AddAsync(type, "gordon", "Gordon");
+		await AddAsync(type, "andy", "Andy");
+
+		using var response = await _client.PatchAsJsonAsync($"/api/{type}/nobody", new { Name = "Changed" });
+
+		Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
+		Assert.Equal("Gordon", (await GetAsync(type, "gordon")).Name);
+		Assert.Equal("Andy", (await GetAsync(type, "andy")).Name);
+	}
+
 	private async Task AddAsync(string type, string account, string name)
 	{
 		using var response = await _client.PostAsJsonAsync($"/api/{type}", new { Account = account, Name = name }).ConfigureAwait(true);

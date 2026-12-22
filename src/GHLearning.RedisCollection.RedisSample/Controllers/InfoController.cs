@@ -11,8 +11,7 @@ public class InfoController : ControllerBase
 {
 	[HttpGet]
 	public async Task<object> GetAsync(
-		[FromServices] IWebHostEnvironment hostingEnvironment,
-		[FromServices] IConfiguration configuration)
+		[FromServices] IWebHostEnvironment hostingEnvironment)
 	{
 		var hostName = Dns.GetHostName();
 		var hostEntry = await Dns.GetHostEntryAsync(hostName).ConfigureAwait(false);
@@ -27,8 +26,7 @@ public class InfoController : ControllerBase
 			Environment = hostingEnvironment.EnvironmentName,
 			OsVersion = $"{Environment.OSVersion}",
 			Version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(),
-			ProcessCount = Environment.ProcessorCount,
-			ConnectionStrings = configuration.GetSection("ConnectionStrings").GetChildren()
+			ProcessCount = Environment.ProcessorCount
 		};
 	}
 }

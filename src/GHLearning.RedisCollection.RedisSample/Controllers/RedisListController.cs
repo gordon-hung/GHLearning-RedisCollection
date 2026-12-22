@@ -37,15 +37,16 @@ public class RedisListController : ControllerBase
 				Index = index
 			}))
 			{
-				user = JsonSerializer.Deserialize<UserModel>(value.RedisValue!.ToString()!);
+				var candidate = JsonSerializer.Deserialize<UserModel>(value.RedisValue!.ToString()!);
 
-				if (user is null)
+				if (candidate is null)
 				{
 					continue;
 				}
 
-				if (user.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
+				if (candidate.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
 				{
+					user = candidate;
 					break;
 				}
 			}
@@ -157,16 +158,17 @@ public class RedisListController : ControllerBase
 				Index = index
 			}))
 			{
-				user = JsonSerializer.Deserialize<UserModel>(value.RedisValue!.ToString()!);
+				var candidate = JsonSerializer.Deserialize<UserModel>(value.RedisValue!.ToString()!);
 
-				if (user is null)
+				if (candidate is null)
 				{
 					continue;
 				}
 
-				if (user.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
+				if (candidate.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
 				{
 					index = value.Index;
+					user = candidate;
 					break;
 				}
 			}

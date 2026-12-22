@@ -36,15 +36,16 @@ public class RedisSortedSetController : ControllerBase
 				Index = index
 			}))
 			{
-				user = JsonSerializer.Deserialize<UserModel>(value.RedisValue!.ToString()!);
+				var candidate = JsonSerializer.Deserialize<UserModel>(value.RedisValue!.ToString()!);
 
-				if (user is null)
+				if (candidate is null)
 				{
 					continue;
 				}
 
-				if (user.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
+				if (candidate.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
 				{
+					user = candidate;
 					break;
 				}
 			}
@@ -153,17 +154,18 @@ public class RedisSortedSetController : ControllerBase
 		{
 			foreach (var redisValue in redisValues)
 			{
-				user = JsonSerializer.Deserialize<UserModel>(redisValue.ToString()!);
+				var candidate = JsonSerializer.Deserialize<UserModel>(redisValue.ToString()!);
 
-				if (user is null)
+				if (candidate is null)
 				{
 					continue;
 				}
 
-				if (user.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
+				if (candidate.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
 				{
 					score = await utility.SortedSetScoreAsync(key, redisValue).ConfigureAwait(false);
 					await utility.SortedSetRemoveAsync(key, redisValue).ConfigureAwait(false);
+					user = candidate;
 					break;
 				}
 			}

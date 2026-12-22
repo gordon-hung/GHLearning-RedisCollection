@@ -19,4 +19,15 @@ public sealed class PipelineTests
 
 		Assert.Equal(expected, response.StatusCode);
 	}
+
+	[Fact]
+	public async Task Info_Does_Not_Expose_Connection_Strings()
+	{
+		using var factory = new IsolatedAppFactory();
+		using var client = factory.CreateClient();
+
+		var info = await client.GetStringAsync("/api/info");
+
+		Assert.DoesNotContain("connectionStrings", info, StringComparison.OrdinalIgnoreCase);
+	}
 }

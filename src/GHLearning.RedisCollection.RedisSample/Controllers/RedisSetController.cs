@@ -36,15 +36,16 @@ public class RedisSetController : ControllerBase
 				Index = index
 			}))
 			{
-				user = JsonSerializer.Deserialize<UserModel>(value.RedisValue!.ToString()!);
+				var candidate = JsonSerializer.Deserialize<UserModel>(value.RedisValue!.ToString()!);
 
-				if (user is null)
+				if (candidate is null)
 				{
 					continue;
 				}
 
-				if (user.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
+				if (candidate.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
 				{
+					user = candidate;
 					break;
 				}
 			}
@@ -151,16 +152,17 @@ public class RedisSetController : ControllerBase
 		{
 			foreach (var redisValue in redisValues)
 			{
-				user = JsonSerializer.Deserialize<UserModel>(redisValue.ToString()!);
+				var candidate = JsonSerializer.Deserialize<UserModel>(redisValue.ToString()!);
 
-				if (user is null)
+				if (candidate is null)
 				{
 					continue;
 				}
 
-				if (user.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
+				if (candidate.Account.Equals(account, StringComparison.OrdinalIgnoreCase))
 				{
 					await utility.SetRemoveAsync(key, redisValue, cancellationToken: HttpContext.RequestAborted).ConfigureAwait(false);
+					user = candidate;
 					break;
 				}
 			}
