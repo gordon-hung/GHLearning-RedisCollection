@@ -1,6 +1,6 @@
-# ghlearning-rediscollection
+# ghlearning-redis-collection-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-rediscollection/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-rediscollection/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-rediscollection/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-rediscollection)
+[![.NET](https://github.com/gordon-hung/ghlearning-redis-collection-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-redis-collection-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-redis-collection-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-redis-collection-sample)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -8,16 +8,16 @@ A set of small libraries that wrap the five core **Redis** data structures with 
 
 ## Projects
 
-All projects live under the `GHLearning.RedisCollection` namespace.
+All projects live under the `GHLearning.RedisCollectionSample` namespace.
 
 | Project | Wraps | DI extension |
 |---|---|---|
-| `GHLearning.RedisCollection.RedisString` | Strings (`StringSetAsync`, ...) | `AddRedisString` |
-| `GHLearning.RedisCollection.RedisHash` | Hashes (`HashSetAsync`, `HashGetAllAsync`, ...) | `AddRedisHash` |
-| `GHLearning.RedisCollection.RedisList` | Lists (`ListRightPushAsync`, ...) | `AddRedisList` |
-| `GHLearning.RedisCollection.RedisSet` | Sets (`SetAddAsync`, ...) | `AddRedisSet` |
-| `GHLearning.RedisCollection.RedisSortedSet` | Sorted sets (`SortedSetAddAsync`, ...) | `AddRedisSortedSet` |
-| `GHLearning.RedisCollection.RedisSample` | Web API using all five, with `IRedisClientFactory` | - |
+| `GHLearning.RedisCollectionSample.RedisString` | Strings (`StringSetAsync`, ...) | `AddRedisString` |
+| `GHLearning.RedisCollectionSample.RedisHash` | Hashes (`HashSetAsync`, `HashGetAllAsync`, ...) | `AddRedisHash` |
+| `GHLearning.RedisCollectionSample.RedisList` | Lists (`ListRightPushAsync`, ...) | `AddRedisList` |
+| `GHLearning.RedisCollectionSample.RedisSet` | Sets (`SetAddAsync`, ...) | `AddRedisSet` |
+| `GHLearning.RedisCollectionSample.RedisSortedSet` | Sorted sets (`SortedSetAddAsync`, ...) | `AddRedisSortedSet` |
+| `GHLearning.RedisCollectionSample.RedisSample` | Web API using all five, with `IRedisClientFactory` | - |
 
 Each extension takes a resolver for `IDatabase`, for example:
 
@@ -68,7 +68,7 @@ Prerequisites: [.NET 11 SDK](https://dotnet.microsoft.com/download) and Redis on
 docker run -d --name redis -p 6379:6379 redis
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.RedisCollection.RedisSample
+dotnet run --project src/GHLearning.RedisCollectionSample.RedisSample
 ```
 
 No Redis server is needed for the tests: `IDatabase` is replaced with an in-memory substitute.

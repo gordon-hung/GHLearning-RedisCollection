@@ -1,6 +1,6 @@
-# ghlearning-rediscollection
+# ghlearning-redis-collection-sample
 
-[![.NET](https://github.com/gordon-hung/ghlearning-rediscollection/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-rediscollection/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-rediscollection/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-rediscollection)
+[![.NET](https://github.com/gordon-hung/ghlearning-redis-collection-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-redis-collection-sample/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-redis-collection-sample/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-redis-collection-sample)
 
 [English](README.md) | **繁體中文**
 
@@ -8,16 +8,16 @@
 
 ## 專案
 
-所有專案都在 `GHLearning.RedisCollection` 命名空間下。
+所有專案都在 `GHLearning.RedisCollectionSample` 命名空間下。
 
 | 專案 | 包裝對象 | DI 擴充方法 |
 |---|---|---|
-| `GHLearning.RedisCollection.RedisString` | String（`StringSetAsync` 等） | `AddRedisString` |
-| `GHLearning.RedisCollection.RedisHash` | Hash（`HashSetAsync`、`HashGetAllAsync` 等） | `AddRedisHash` |
-| `GHLearning.RedisCollection.RedisList` | List（`ListRightPushAsync` 等） | `AddRedisList` |
-| `GHLearning.RedisCollection.RedisSet` | Set（`SetAddAsync` 等） | `AddRedisSet` |
-| `GHLearning.RedisCollection.RedisSortedSet` | Sorted Set（`SortedSetAddAsync` 等） | `AddRedisSortedSet` |
-| `GHLearning.RedisCollection.RedisSample` | 使用以上五者的 Web API，含 `IRedisClientFactory` | - |
+| `GHLearning.RedisCollectionSample.RedisString` | String（`StringSetAsync` 等） | `AddRedisString` |
+| `GHLearning.RedisCollectionSample.RedisHash` | Hash（`HashSetAsync`、`HashGetAllAsync` 等） | `AddRedisHash` |
+| `GHLearning.RedisCollectionSample.RedisList` | List（`ListRightPushAsync` 等） | `AddRedisList` |
+| `GHLearning.RedisCollectionSample.RedisSet` | Set（`SetAddAsync` 等） | `AddRedisSet` |
+| `GHLearning.RedisCollectionSample.RedisSortedSet` | Sorted Set（`SortedSetAddAsync` 等） | `AddRedisSortedSet` |
+| `GHLearning.RedisCollectionSample.RedisSample` | 使用以上五者的 Web API，含 `IRedisClientFactory` | - |
 
 每個擴充方法都接受一個解析 `IDatabase` 的委派，例如：
 
@@ -68,7 +68,7 @@ Redis 除了快取，也常用於訊息佇列、計數器、排程工作、即�
 docker run -d --name redis -p 6379:6379 redis
 dotnet build
 dotnet test
-dotnet run --project src/GHLearning.RedisCollection.RedisSample
+dotnet run --project src/GHLearning.RedisCollectionSample.RedisSample
 ```
 
 執行測試不需要 Redis 伺服器：`IDatabase` 換成記憶體內的替身。

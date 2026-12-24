@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-rediscollection**.
+Instructions for AI coding agents (Codex, Claude Code, GitHub Copilot, Cursor and similar tools) working in **ghlearning-redis-collection-sample**.
 
 ## Read the README first
 
@@ -15,18 +15,18 @@ The README explains what this sample demonstrates, how it is organised and how t
 
 ## Repository facts
 
-- GitHub: `gordon-hung/ghlearning-rediscollection`
-- Solution: `GHLearning.RedisCollection.sln`
+- GitHub: `gordon-hung/ghlearning-redis-collection-sample`
+- Solution: `GHLearning.RedisCollectionSample.sln`
 - Target framework: .NET 11 (`net11.0`), defined once in `Directory.Build.props` together with `ImplicitUsings` and `Nullable`. Do not add `<TargetFramework>` to individual project files.
 - Root namespace: `GHLearning.*`. Keep namespaces aligned with project and folder names.
 - Projects:
-  - `src/GHLearning.RedisCollection.RedisHash/GHLearning.RedisCollection.RedisHash.csproj` (library/app)
-  - `src/GHLearning.RedisCollection.RedisList/GHLearning.RedisCollection.RedisList.csproj` (library/app)
-  - `src/GHLearning.RedisCollection.RedisSample/GHLearning.RedisCollection.RedisSample.csproj` (web)
-  - `src/GHLearning.RedisCollection.RedisSet/GHLearning.RedisCollection.RedisSet.csproj` (library/app)
-  - `src/GHLearning.RedisCollection.RedisSortedSet/GHLearning.RedisCollection.RedisSortedSet.csproj` (library/app)
-  - `src/GHLearning.RedisCollection.RedisString/GHLearning.RedisCollection.RedisString.csproj` (library/app)
-  - `tests/GHLearning.RedisCollection.RedisSampleTests/GHLearning.RedisCollection.RedisSampleTests.csproj` (tests)
+  - `src/GHLearning.RedisCollectionSample.RedisHash/GHLearning.RedisCollectionSample.RedisHash.csproj` (library/app)
+  - `src/GHLearning.RedisCollectionSample.RedisList/GHLearning.RedisCollectionSample.RedisList.csproj` (library/app)
+  - `src/GHLearning.RedisCollectionSample.RedisSample/GHLearning.RedisCollectionSample.RedisSample.csproj` (web)
+  - `src/GHLearning.RedisCollectionSample.RedisSet/GHLearning.RedisCollectionSample.RedisSet.csproj` (library/app)
+  - `src/GHLearning.RedisCollectionSample.RedisSortedSet/GHLearning.RedisCollectionSample.RedisSortedSet.csproj` (library/app)
+  - `src/GHLearning.RedisCollectionSample.RedisString/GHLearning.RedisCollectionSample.RedisString.csproj` (library/app)
+  - `tests/GHLearning.RedisCollectionSample.RedisSampleTests/GHLearning.RedisCollectionSample.RedisSampleTests.csproj` (tests)
 
 ## Build and test
 
